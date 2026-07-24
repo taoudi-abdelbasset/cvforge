@@ -1,0 +1,19 @@
+# cvforge default configuration.
+# All of these can be overridden per-invocation with CLI flags.
+
+# Template used when --template is omitted.
+default_template: modern-tech
+
+# LaTeX engine used when a template's meta.yaml doesn't specify one and
+# --engine isn't passed. One of: xelatex, pdflatex.
+# (If `latexmk` is on PATH it's used automatically as the compilation
+# driver for whichever engine is selected here; this setting is only
+# about which underlying TeX engine — pdflatex or xelatex — gets used.)
+default_engine: xelatex
+
+# Directory PDFs are written to when --out is a bare filename.
+output_dir: output
+
+# Base filename pattern before version suffixing. {basename} is derived
+# from the --out filename (extension and any existing _vN stripped).
+naming_pattern: "{basename}"

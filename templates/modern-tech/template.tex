@@ -1,0 +1,91 @@
+\documentclass[10.5pt,a4paper]{article}
+
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Heros}
+\usepackage[margin=0.55in]{geometry}
+\usepackage{xcolor}
+\usepackage{paracol}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+\usepackage{fontawesome5}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{parskip}
+
+\definecolor{accent}{HTML}{2B6CB0}
+\definecolor{sidebarbg}{HTML}{F2F4F7}
+\definecolor{darktext}{HTML}{1A202C}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\color{darktext}
+\setlist[itemize]{leftmargin=1.1em, itemsep=1pt, topsep=2pt, parsep=0pt}
+
+\titleformat{\subsection}{\normalfont\bfseries\color{accent}\large}{}{0em}{}
+\titlespacing{\subsection}{0pt}{10pt}{5pt}
+
+\newcommand{\sidehead}[1]{{\bfseries\color{accent}\large #1}\\[3pt]}
+
+\begin{document}
+
+{\Huge\bfseries\color{accent} \VAR{profile.name}}\\[2pt]
+\BLOCK{ if profile.title is defined }{\Large \VAR{profile.title}}\BLOCK{ endif }
+\vspace{10pt}
+
+\columnratio{0.33}
+\setlength{\columnsep}{18pt}
+\begin{paracol}{2}
+
+\begin{tcolorbox}[colback=sidebarbg, colframe=sidebarbg, arc=3pt, boxrule=0pt, left=10pt, right=10pt, top=10pt, bottom=10pt]
+\sidehead{Contact}
+\BLOCK{ if profile.email is defined }\faEnvelope\ \ \VAR{profile.email}\\[4pt]\BLOCK{ endif }
+\BLOCK{ if profile.phone is defined }\faPhone\ \ \VAR{profile.phone}\\[4pt]\BLOCK{ endif }
+\BLOCK{ if profile.location is defined }\faMapMarker\ \ \VAR{profile.location}\\[4pt]\BLOCK{ endif }
+\BLOCK{ if profile.website is defined }\faGlobe\ \ \VAR{profile.website}\\[4pt]\BLOCK{ endif }
+\BLOCK{ if profile.linkedin is defined }\faLinkedin\ \ \VAR{profile.linkedin}\\[4pt]\BLOCK{ endif }
+\BLOCK{ if profile.github is defined }\faGithub\ \ \VAR{profile.github}\\[4pt]\BLOCK{ endif }
+
+\sidehead{Skills}
+\BLOCK{ for group in profile.skills }
+\textbf{\VAR{group.category}}\\
+\VAR{group['items'] | join(', ')}\\[6pt]
+\BLOCK{ endfor }
+
+\sidehead{Education}
+\BLOCK{ for ed in profile.education }
+\textbf{\VAR{ed.degree}}\\
+\VAR{ed.institution}\\
+\VAR{ed.start} -- \VAR{ed.end}
+\BLOCK{ if not loop.last }\\[6pt]\BLOCK{ endif }
+\BLOCK{ endfor }
+\end{tcolorbox}
+
+\switchcolumn
+
+\subsection{Summary}
+\VAR{profile.summary}
+
+\subsection{Experience}
+\BLOCK{ for job in profile.experience }
+\textbf{\VAR{job.role}}\BLOCK{ if job.location is defined } \hfill \VAR{job.location}\BLOCK{ endif }\\
+\textit{\VAR{job.company}} \hfill \VAR{job.start} -- \VAR{job.end}
+\begin{itemize}
+\BLOCK{ for h in job.highlights }
+  \item \VAR{h}
+\BLOCK{ endfor }
+\end{itemize}
+\BLOCK{ endfor }
+
+\BLOCK{ if profile.projects is defined and profile.projects }
+\subsection{Projects}
+\BLOCK{ for proj in profile.projects }
+\textbf{\VAR{proj.name}}\BLOCK{ if proj.link is defined } \hfill \VAR{proj.link}\BLOCK{ endif }\\
+\VAR{proj.description}\BLOCK{ if proj.tech is defined } \textit{(\VAR{proj.tech | join(', ')})}\BLOCK{ endif }
+\BLOCK{ if not loop.last }\\[6pt]\BLOCK{ endif }
+\BLOCK{ endfor }
+\BLOCK{ endif }
+
+\end{paracol}
+
+\end{document}

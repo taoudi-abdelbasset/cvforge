@@ -1,0 +1,71 @@
+\documentclass[10.5pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=0.85in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{parskip}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=1.15em, itemsep=1pt, topsep=2pt, parsep=0pt}
+
+\newcommand{\sectionhead}[1]{%
+  \par\vspace{9pt}\noindent\textbf{\large #1}\par\vspace{1pt}\hrule\vspace{6pt}%
+}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE \textbf{\VAR{profile.name}}}\\[2pt]
+  \BLOCK{ if profile.title is defined }\VAR{profile.title}\\[2pt]\BLOCK{ endif }
+  \VAR{profile.email}%
+  \BLOCK{ if profile.phone is defined } | \VAR{profile.phone}%
+  \BLOCK{ endif }%
+  \BLOCK{ if profile.location is defined } | \VAR{profile.location}%
+  \BLOCK{ endif }%
+  \BLOCK{ if profile.website is defined } | \VAR{profile.website}%
+  \BLOCK{ endif }%
+  \BLOCK{ if profile.linkedin is defined } | \VAR{profile.linkedin}%
+  \BLOCK{ endif }%
+  \BLOCK{ if profile.github is defined } | \VAR{profile.github}%
+  \BLOCK{ endif }
+\end{center}
+
+\sectionhead{Summary}
+\VAR{profile.summary}
+
+\sectionhead{Experience}
+\BLOCK{ for job in profile.experience }
+\textbf{\VAR{job.role}} --- \VAR{job.company}\BLOCK{ if job.location is defined }, \VAR{job.location}\BLOCK{ endif } \hfill \VAR{job.start} -- \VAR{job.end}\\
+\begin{itemize}
+\BLOCK{ for h in job.highlights }
+  \item \VAR{h}
+\BLOCK{ endfor }
+\end{itemize}
+\BLOCK{ endfor }
+
+\sectionhead{Education}
+\BLOCK{ for ed in profile.education }
+\textbf{\VAR{ed.degree}} --- \VAR{ed.institution}\BLOCK{ if ed.location is defined }, \VAR{ed.location}\BLOCK{ endif } \hfill \VAR{ed.start} -- \VAR{ed.end}\\
+\BLOCK{ if ed.details is defined }\VAR{ed.details}\\
+\BLOCK{ endif }
+\BLOCK{ endfor }
+
+\sectionhead{Skills}
+\BLOCK{ for group in profile.skills }
+\textbf{\VAR{group.category}:} \VAR{group['items'] | join(', ')}\\
+\BLOCK{ endfor }
+
+\BLOCK{ if profile.projects is defined and profile.projects }
+\sectionhead{Projects}
+\BLOCK{ for proj in profile.projects }
+\textbf{\VAR{proj.name}}\BLOCK{ if proj.link is defined } --- \VAR{proj.link}\BLOCK{ endif }\\
+\VAR{proj.description}\BLOCK{ if proj.tech is defined } (\VAR{proj.tech | join(', ')})\BLOCK{ endif }
+\BLOCK{ if not loop.last }\\[4pt]\BLOCK{ endif }
+\BLOCK{ endfor }
+\BLOCK{ endif }
+
+\end{document}

@@ -1,0 +1,19 @@
+name: minimal-ats
+description: Plain single-column layout, no colors/tables/graphics — optimized for ATS text extraction.
+engine: pdflatex
+template_file: template.tex
+required_fields:
+  - name
+  - email
+  - summary
+  - experience[].role
+  - experience[].company
+  - experience[].start
+  - experience[].end
+  - experience[].highlights
+  - education[].degree
+  - education[].institution
+  - education[].start
+  - education[].end
+  - skills[].category
+  - skills[].items

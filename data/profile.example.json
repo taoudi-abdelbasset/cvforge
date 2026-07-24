@@ -1,0 +1,65 @@
+{
+  "name": "Abdelbasset Taoudi",
+  "title": "Backend Engineer",
+  "email": "you@example.com",
+  "phone": "+212 6 00 00 00 00",
+  "location": "Casablanca, Morocco",
+  "website": "abdelbasset.dev",
+  "github": "github.com/taoudi-abdelbasset",
+  "linkedin": "linkedin.com/in/taoudi-abdelbasset/",
+  "summary": "Backend engineer focused on high-throughput APIs and data pipelines. Comfortable owning a service end-to-end: design, ship, operate. Recently cut p99 latency by 40% & reduced infra spend by $1.2k/mo on a Django/Postgres stack.",
+  "experience": [
+    {
+      "role": "Backend Engineer",
+      "company": "Distamed",
+      "location": "Remote",
+      "start": "Jan 2024",
+      "end": "Present",
+      "highlights": [
+        "Rebuilt the ingestion pipeline in Python & Go, raising throughput 3x under the same infra budget.",
+        "Introduced async job queues (Celery + Redis), cutting p99 API latency by 40%.",
+        "Wrote the R&D team's first load-testing harness; caught a race condition that cost ~$1.2k/mo in duplicate charges."
+      ]
+    },
+    {
+      "role": "Software Engineer",
+      "company": "Nortech Solutions",
+      "location": "Casablanca, Morocco",
+      "start": "Jun 2021",
+      "end": "Dec 2023",
+      "highlights": [
+        "Migrated a monolith (PHP) to a Django + PostgreSQL service, cutting deploy time from 45min to 6min.",
+        "Owned on-call for the payments service; drove incident MTTR down 55% via better alerting.",
+        "Mentored 2 junior engineers on testing practices (pytest, 80%+ coverage target)."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "B.Sc. in Computer Science",
+      "institution": "Universite Hassan II",
+      "location": "Casablanca, Morocco",
+      "start": "2018",
+      "end": "2021",
+      "details": "Focus: distributed systems & databases. Senior project: a Raft-based key-value store."
+    }
+  ],
+  "skills": [
+    { "category": "Languages", "items": ["Python", "Go", "TypeScript", "C#"] },
+    { "category": "Backend", "items": ["Django", "FastAPI", "PostgreSQL", "Redis", "Celery"] },
+    { "category": "Infra & Tools", "items": ["Docker", "AWS", "Terraform", "GitHub Actions"] }
+  ],
+  "projects": [
+    {
+      "name": "cvforge",
+      "description": "CLI that renders a JSON profile into a versioned PDF CV via LaTeX + Jinja2 templates.",
+      "tech": ["Python", "LaTeX", "Jinja2", "Click"],
+      "link": "github.com/taoudi-abdelbasset/cvforge"
+    },
+    {
+      "name": "hidden-mail-tracker",
+      "description": "Self-hosted email open/click tracker with a Cloudflare Worker backend.",
+      "tech": ["JavaScript", "Cloudflare Workers"]
+    }
+  ]
+}

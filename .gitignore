@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+
+# cvforge build artifacts
+output/*.pdf
+output/.versions.json
+
+# LaTeX aux files (in case anyone compiles outside the temp build dir)
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.toc

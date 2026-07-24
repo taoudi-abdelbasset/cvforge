@@ -1,0 +1,81 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{tgpagella}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{parskip}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=1.2em, itemsep=2pt, topsep=3pt, parsep=0pt}
+
+\titleformat{\section}{\normalfont\scshape\Large}{}{0em}{}[\vspace{-4pt}\hrule]
+\titlespacing{\section}{0pt}{14pt}{8pt}
+
+\begin{document}
+
+\begin{center}
+  {\Huge \VAR{profile.name}}\\[6pt]
+  \BLOCK{ if profile.title is defined }{\large \textit{\VAR{profile.title}}}\\[4pt]\BLOCK{ endif }
+  \VAR{profile.email}%
+  \BLOCK{ if profile.phone is defined } \textbullet\ \VAR{profile.phone}%
+  \BLOCK{ endif }%
+  \BLOCK{ if profile.location is defined } \textbullet\ \VAR{profile.location}%
+  \BLOCK{ endif }%
+  \BLOCK{ if profile.website is defined } \textbullet\ \VAR{profile.website}%
+  \BLOCK{ endif }%
+  \BLOCK{ if profile.linkedin is defined } \textbullet\ \VAR{profile.linkedin}%
+  \BLOCK{ endif }%
+  \BLOCK{ if profile.github is defined } \textbullet\ \VAR{profile.github}%
+  \BLOCK{ endif }
+\end{center}
+
+\section{Summary}
+\VAR{profile.summary}
+
+\section{Education}
+\BLOCK{ for ed in profile.education }
+\textbf{\VAR{ed.degree}}, \textit{\VAR{ed.institution}}\BLOCK{ if ed.location is defined }, \VAR{ed.location}\BLOCK{ endif } \hfill \VAR{ed.start}--\VAR{ed.end}\\
+\BLOCK{ if ed.details is defined }\VAR{ed.details}\\
+\BLOCK{ endif }
+\BLOCK{ if not loop.last }\vspace{4pt}\BLOCK{ endif }
+\BLOCK{ endfor }
+
+\section{Experience}
+\BLOCK{ for job in profile.experience }
+\textbf{\VAR{job.role}}, \textit{\VAR{job.company}}\BLOCK{ if job.location is defined }, \VAR{job.location}\BLOCK{ endif } \hfill \VAR{job.start}--\VAR{job.end}\\
+\begin{itemize}
+\BLOCK{ for h in job.highlights }
+  \item \VAR{h}
+\BLOCK{ endfor }
+\end{itemize}
+\BLOCK{ endfor }
+
+\BLOCK{ if profile.publications is defined and profile.publications }
+\section{Publications}
+\begin{itemize}
+\BLOCK{ for pub in profile.publications }
+  \item \VAR{pub}
+\BLOCK{ endfor }
+\end{itemize}
+\BLOCK{ endif }
+
+\section{Skills}
+\BLOCK{ for group in profile.skills }
+\textbf{\VAR{group.category}:} \VAR{group['items'] | join(', ')}\\
+\BLOCK{ endfor }
+
+\BLOCK{ if profile.projects is defined and profile.projects }
+\section{Projects}
+\BLOCK{ for proj in profile.projects }
+\textbf{\VAR{proj.name}}\BLOCK{ if proj.link is defined } --- \VAR{proj.link}\BLOCK{ endif }\\
+\VAR{proj.description}\BLOCK{ if proj.tech is defined } \textit{(\VAR{proj.tech | join(', ')})}\BLOCK{ endif }
+\BLOCK{ if not loop.last }\\[4pt]\BLOCK{ endif }
+\BLOCK{ endfor }
+\BLOCK{ endif }
+
+\end{document}

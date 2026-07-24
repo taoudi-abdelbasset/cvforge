@@ -1,0 +1,19 @@
+name: modern-tech
+description: Two-column tech-forward CV (XeLaTeX/TeX Gyre Heros) with a shaded sidebar for contact/skills/education.
+engine: xelatex
+template_file: template.tex
+required_fields:
+  - name
+  - email
+  - summary
+  - experience[].role
+  - experience[].company
+  - experience[].start
+  - experience[].end
+  - experience[].highlights
+  - education[].degree
+  - education[].institution
+  - education[].start
+  - education[].end
+  - skills[].category
+  - skills[].items
